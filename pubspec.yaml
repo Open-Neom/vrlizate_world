@@ -1,7 +1,15 @@
 name: vrlizate_world
 description: Bounded world coordinates, entity placement, portal links, and spatial queries for the VRlizate SDK.
 version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_world
 repository: https://github.com/Open-Neom/vrlizate_world
+issue_tracker: https://github.com/Open-Neom/vrlizate_world/issues
+topics:
+  - vr
+  - virtual-reality
+  - spatial
+  - three-d
+  - world
 environment:
   sdk: ^3.10.8
 dependencies:
