@@ -102,8 +102,8 @@ preinstalados sin vinculación.
 
 `vrlizate_world` valida la envoltura GLB, tamaños, hashes y compresión; la validación
 completa de geometría, atributos, referencias y extensiones corresponde al perfil
-GLB de `vrlizate_apps` antes de crear recursos GPU. Las escenas VRZ siguen sin
-texturas internas; el perfil de mundos permite PNG baseColor embebido con UV0
+GLB de `vrlizate_apps` antes de crear recursos GPU. El perfil base de escenas `vrlizate.scene.v1` sigue sin
+texturas internas (requiere capacidades extendidas opt-in como `scene.pbr`/`scene.ktx2`); el perfil de mundos permite PNG baseColor embebido con UV0
 bajo sus límites. Ambos excluyen clips de animación glTF, skins y URLs. Las
 texturas de un binding se aplican separadamente; no habilitan mapas internos
 arbitrarios. El codec de World valida las declaraciones de movimiento, pero
