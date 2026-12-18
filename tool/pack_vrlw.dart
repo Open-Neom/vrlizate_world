@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:vrlizate_world/vrlizate_world.dart';
 
 /// Offline content compilation. This command never compiles executable Dart.
@@ -39,6 +41,20 @@ Future<void> main(List<String> args) async {
       header,
       packed.sublist(16, header.payloadOffset),
     );
+    // Publish only resource fingerprints that match the encoded payload.
+    final fingerprints = <String>{};
+    for (final resource in index.resources) {
+      final start = header.payloadOffset + resource.offset;
+      final block = Uint8List.sublistView(
+        packed,
+        start,
+        start + resource.packedBytes,
+      );
+      if (sha256.convert(block).toString() != resource.sha256) {
+        throw const FormatException('Encoded resource fingerprint mismatch.');
+      }
+      fingerprints.add(resource.sha256);
+    }
     await output.parent.create(recursive: true);
     await output.create(exclusive: true);
     await output.writeAsBytes(packed, flush: true);
@@ -51,6 +67,11 @@ Future<void> main(List<String> args) async {
       'saving ${(100 * (1 - packed.length / plain.length)).toStringAsFixed(1)}%.',
     );
     stdout.writeln('Index SHA256: ${index.indexSha256}');
+    stdout.writeln(
+      '${index.resources.length} packed resource references, '
+      '${fingerprints.length} unique SHA-256 fingerprints.',
+    );
+    stdout.writeln('Package SHA256: ${sha256.convert(packed)}');
   } catch (error) {
     stderr.writeln('Cannot compile VRLW: $error');
     exitCode = 1;
