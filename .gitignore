@@ -2,3 +2,5 @@
 build/
 pubspec.lock
 coverage/
+
+pubspec_overrides.yaml
